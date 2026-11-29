@@ -1,6 +1,6 @@
 # Nina Production Launch Runbook
 
-Last updated: 2026-11-18
+Last updated: 2026-11-29
 
 This is the release gate for Nina. A successful local build is not sufficient:
 public launch requires the repository preflight, production configuration
