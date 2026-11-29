@@ -757,7 +757,7 @@ insert into public.nina_chat_rate_limits (
 values (
   '81000000-0000-0000-0000-000000000003',
   now() - interval '2 hours',
-  10
+  2
 )
 on conflict (user_id) do update
 set window_started_at = excluded.window_started_at,
@@ -784,7 +784,7 @@ select throws_ok(
 reset role;
 
 update public.nina_chat_rate_limits
-set window_started_at = now(), request_count = 9
+set window_started_at = now(), request_count = 1
 where user_id = '81000000-0000-0000-0000-000000000003';
 
 set local role authenticated;
@@ -794,13 +794,13 @@ select lives_ok(
   $$select public.begin_nina_chat_run(
     '82000000-0000-0000-0000-000000000002',
     '84000000-0000-0000-0000-000000000004',
-    'Décima mensagem do dia',
+    'Segunda mensagem do dia',
     '[]'::jsonb,
     'gpt-5.4-mini',
     1000,
     '2026-08-09'
   )$$,
-  'a free household still gets its tenth message of the day'
+  'a free household still gets its second message of the day'
 );
 
 reset role;
@@ -811,8 +811,8 @@ select is(
     from public.nina_chat_rate_limits
     where user_id = '81000000-0000-0000-0000-000000000003'
   ),
-  10,
-  'the free household claim counts up to ten inside a daily window'
+  2,
+  'the free household claim counts up to two inside a daily window'
 );
 
 insert into public.nina_chat_rate_limits (

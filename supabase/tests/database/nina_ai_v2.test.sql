@@ -1293,6 +1293,10 @@ select is(
   'completing a previous month run never charges the new month'
 );
 
+update public.nina_chat_rate_limits
+set request_count = 0
+where user_id = '61000000-0000-0000-0000-000000000001';
+
 set local role authenticated;
 set local request.jwt.claim.sub = '61000000-0000-0000-0000-000000000001';
 
@@ -1728,8 +1732,8 @@ set local request.jwt.claim.sub = '61000000-0000-0000-0000-000000000005';
 
 do $$
 begin
-  for attempt in 1..10 loop
-    perform public.claim_nina_chat_request(10, 86400);
+  for attempt in 1..2 loop
+    perform public.claim_nina_chat_request(2, 86400);
   end loop;
 end;
 $$;
@@ -1745,8 +1749,8 @@ select is(
 );
 
 select ok(
-  not public.claim_nina_chat_request(10, 86400),
-  'the eleventh free household message of the day is refused'
+  not public.claim_nina_chat_request(2, 86400),
+  'the third free household message of the day is refused'
 );
 
 update public.nina_chat_rate_limits
@@ -1764,7 +1768,7 @@ select is(
     from public.nina_chat_rate_limits
     where user_id = '61000000-0000-0000-0000-000000000005'
   ),
-  12,
+  4,
   'a premium claim counts inside the same open daily window instead of restarting it'
 );
 
@@ -1784,7 +1788,7 @@ select is(
 );
 
 select ok(
-  not public.claim_nina_chat_request(10, 86400),
+  not public.claim_nina_chat_request(2, 86400),
   'the free household daily cap survives a trip through a premium household'
 );
 
@@ -1793,7 +1797,7 @@ set window_started_at = now() - interval '25 hours'
 where user_id = '61000000-0000-0000-0000-000000000005';
 
 select ok(
-  public.claim_nina_chat_request(10, 86400),
+  public.claim_nina_chat_request(2, 86400),
   'a daily window that genuinely elapsed still opens a fresh allowance'
 );
 
@@ -1803,11 +1807,11 @@ select ok(
   ) like '%claim_nina_chat_request(50, 86400)%'
     and pg_catalog.pg_get_functiondef(
       'public.begin_nina_chat_run(uuid, uuid, text, jsonb, text, bigint, date)'::regprocedure
-    ) like '%claim_nina_chat_request(10, 86400)%'
+    ) like '%claim_nina_chat_request(2, 86400)%'
     and pg_catalog.pg_get_functiondef(
       'public.begin_nina_chat_run(uuid, uuid, text, jsonb, text, bigint, date)'::regprocedure
     ) not like '%3600)%',
-  'a covered adult gets 50 messages a day and a free one 10, both counted by the day'
+  'a covered adult gets 50 messages a day and a free one 2, both counted by the day'
 );
 
 select * from finish();

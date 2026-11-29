@@ -1,6 +1,6 @@
 # App Store listing — draft for version 1.0
 
-Last updated: 2026-11-11
+Last updated: 2026-11-29
 
 The text to paste into App Store Connect for the first submission. It is a
 draft: Heitor approves every line before it is pasted. The name was decided on
@@ -71,7 +71,7 @@ indexes the name and subtitle, so the keywords below never repeat "rotina",
 >
 > NINA PREMIUM
 > Uma assinatura vale para a casa toda:
-> • Até 50 mensagens por dia para cada adulto. Sem o Premium, são 10.
+> • Até 50 mensagens por dia para cada adulto. Sem o Premium, são 2.
 > • O resumo semanal da casa, quando dois adultos conversam com a Nina.
 >
 > O Compartilhamento Familiar da Apple não libera o Premium: a assinatura vale para a casa da Nina de quem assinou, com todo mundo que está nela.
@@ -83,9 +83,9 @@ indexes the name and subtitle, so the keywords below never repeat "rotina",
 
 Re-check before pasting:
 
-- The quotas (50 per day with Premium, 10 per day without) are
-  `begin_nina_chat_run` in `202610050004_premium_daily_chat_limit.sql`, which
-  must be live in production before submission; the support FAQ says the
+- The quotas (50 per day with Premium, 2 per day without) are
+  `begin_nina_chat_run` in `202611290001_free_chat_limit.sql`, which
+  goes live when the version that says 2 is released; the support FAQ says the
   same.
 - The weekly summary needs at least two adults with a live AI consent and a
   week with some movement (`get_nina_weekly_candidates`), which the Premium

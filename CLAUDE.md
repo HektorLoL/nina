@@ -1,6 +1,6 @@
 # Nina — Operating Manual
 
-Last updated: 2026-11-24
+Last updated: 2026-11-29
 
 This is the working context for anyone (human or agent) making changes in this
 repository. It records what Nina is, the rules the code refuses to break, and
@@ -112,7 +112,7 @@ Four surfaces, one product.
 | Surface | Stack | Entry point |
 |---|---|---|
 | iOS app | SwiftUI, iOS 26.4+, Swift 5 mode, `@Observable` | `Nina/NinaApp.swift` |
-| Database | Supabase Postgres, RLS + SECURITY DEFINER RPCs | `supabase/migrations/` (58 files) |
+| Database | Supabase Postgres, RLS + SECURITY DEFINER RPCs | `supabase/migrations/` (59 files) |
 | Server logic | 6 Deno Edge Functions | `supabase/functions/*/index.ts` |
 | Web | Astro 7 static + Cloudflare Worker at `ninai.app`, azulejo, light-only | `web/src/worker.ts` |
 
@@ -1480,7 +1480,7 @@ is longer than a word budget, the legal text wins.
 
 ## 6. Database
 
-58 migrations, `YYYYMMDDNNNN_snake_case.sql`, applied in filename order. Trust
+59 migrations, `YYYYMMDDNNNN_snake_case.sql`, applied in filename order. Trust
 the filename — on-disk mtimes do not match name order. The eight
 `202609290001`–`…0008` files (age assurance, minors and guardianship, adult-only
 RLS, join and house rules, the minor home view, the AI gates, the insight and
@@ -2884,6 +2884,15 @@ the project, not bugs to fix unprompted.
   export of 4cadc59 with CLI 2.110.0 and each answered with its own code, and
   `current_terms_version` moved to `2026-11-03` (policy and minor consent
   still `2026-09-29`), so every adult meets "Os Termos mudaram." once.
+- **Migration `202611290001` (2 free messages a day) is committed and not yet
+  applied to production.** Heitor decided on 2026-11-29 that the free plan
+  gives each adult 2 messages a day instead of 10, because 10 left little
+  reason to buy Premium. It copies `begin_nina_chat_run` from `202610190001`
+  with that one number changed (production's `md5(prosrc)` read
+  `84b84c82a056703be563206915c34102` on 2026-11-29). The site, the FAQ in the
+  app and `docs/app-store-listing.md` say 2; the live App Store description
+  and build 22's FAQ still say 10, so it is applied when the version that says
+  2 is released, unless Heitor says sooner.
 - **Join requests reach Casa live from build 15 (2026-10-15).** No
   migration: the `families` bump already reached production's realtime; the
   app had subscribed twice per cold launch and kept a dead channel, and a
@@ -3023,7 +3032,7 @@ the project, not bugs to fix unprompted.
   `nina_attachments_require_premium` inside `begin_nina_chat_run`, the weekly
   digest is behind `private.family_has_premium` in `get_nina_weekly_candidates`,
   and the chat quota is 50 a day per adult for a covered household versus 10 a
-  day otherwise (migration `202610050004`, Heitor's call on 2026-10-05; it was
+  day otherwise (2 a day once `202611290001` is applied, §13) (migration `202610050004`, Heitor's call on 2026-10-05; it was
   30 an hour before), both under the house's 100 a day. Two undeliverable
   benefits were deleted rather than left on the sheet. A denial is routed, not
   just told: `ChatComposerNotice.refusal` turns a quota refusal held in
