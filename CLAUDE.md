@@ -2884,6 +2884,11 @@ the project, not bugs to fix unprompted.
   export of 4cadc59 with CLI 2.110.0 and each answered with its own code, and
   `current_terms_version` moved to `2026-11-03` (policy and minor consent
   still `2026-09-29`), so every adult meets "Os Termos mudaram." once.
+- **Nina 1.1 (build 23, 2026-11-29) says 2 free messages a day.** Archived
+  from commit c71a2da with `MARKETING_VERSION` 1.1 and
+  `CURRENT_PROJECT_VERSION` 23; the online production preflight against the
+  archive read 0 failures and 0 warnings, and 708 XCTests pass. Its one change
+  since build 22 is the FAQ's "são 2 mensagens por dia". Not uploaded yet.
 - **Migration `202611290001` (2 free messages a day) is committed and not yet
   applied to production.** Heitor decided on 2026-11-29 that the free plan
   gives each adult 2 messages a day instead of 10, because 10 left little
@@ -2892,7 +2897,8 @@ the project, not bugs to fix unprompted.
   `84b84c82a056703be563206915c34102` on 2026-11-29). The site, the FAQ in the
   app and `docs/app-store-listing.md` say 2; the live App Store description
   and build 22's FAQ still say 10, so it is applied when the version that says
-  2 is released, unless Heitor says sooner.
+  2 is released (Heitor's choice of 2026-11-29): the release-day order is the
+  runbook's §3, "Two free messages a day".
 - **Join requests reach Casa live from build 15 (2026-10-15).** No
   migration: the `families` bump already reached production's realtime; the
   app had subscribed twice per cold launch and kept a dead channel, and a

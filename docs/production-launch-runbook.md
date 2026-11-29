@@ -1193,6 +1193,26 @@ with a line about Apple's confirmation ("Isso pede idade confirmada pela
 Apple." at a minor's request) until people update to build 21. The local stack
 keeps `2026-09-29`, because no migration carries the version.
 
+### Two free messages a day (`202611290001`)
+
+Heitor chose on 2026-11-29 to apply it with version 1.1, so the server never
+gives less than the store page and the app say.
+
+1. Submit 1.1 (build 23) with the description of `docs/app-store-listing.md` §3
+   ("Sem o Premium, são 2.") and "Manually release this version".
+2. Once approved, press Release.
+3. Right after, check that the live body is still the one it replaces:
+
+   ```sql
+   select md5(prosrc) from pg_proc where proname = 'begin_nina_chat_run';
+   ```
+
+   It must read `84b84c82a056703be563206915c34102`.
+4. Apply the file through the Supabase MCP `apply_migration`, then set its
+   `schema_migrations` row to `202611290001` (`CLAUDE.md` §12).
+5. Read back: `prosrc` holds `claim_nina_chat_request(2, 86400)` and
+   `claim_nina_chat_request(50, 86400)`, and only `authenticated` executes it.
+
 ### Age contests and child-safety holds
 
 An age contest (Decreto 12.880 art. 27) follows `docs/age-contest-runbook.md`; a
