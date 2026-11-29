@@ -2889,7 +2889,8 @@ the project, not bugs to fix unprompted.
   `CURRENT_PROJECT_VERSION` 23; the online production preflight against the
   archive read 0 failures and 0 warnings, and 708 XCTests pass. Its one change
   since build 22 is the FAQ's "são 2 mensagens por dia". Uploaded 2026-11-29, tagged
-  `testflight-1.1-23`; not submitted to App Review yet.
+  `testflight-1.1-23`; submitted to App Review the same day with manual
+  release.
 - **Migration `202611290001` (2 free messages a day) is committed and not yet
   applied to production.** Heitor decided on 2026-11-29 that the free plan
   gives each adult 2 messages a day instead of 10, because 10 left little
