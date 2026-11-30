@@ -1,6 +1,6 @@
 # Nina — Operating Manual
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 This is the working context for anyone (human or agent) making changes in this
 repository. It records what Nina is, the rules the code refuses to break, and
@@ -2889,18 +2889,18 @@ the project, not bugs to fix unprompted.
   `CURRENT_PROJECT_VERSION` 23; the online production preflight against the
   archive read 0 failures and 0 warnings, and 708 XCTests pass. Its one change
   since build 22 is the FAQ's "são 2 mensagens por dia". Uploaded 2026-11-29, tagged
-  `testflight-1.1-23`; submitted to App Review the same day with manual
-  release.
-- **Migration `202611290001` (2 free messages a day) is committed and not yet
-  applied to production.** Heitor decided on 2026-11-29 that the free plan
-  gives each adult 2 messages a day instead of 10, because 10 left little
-  reason to buy Premium. It copies `begin_nina_chat_run` from `202610190001`
-  with that one number changed (production's `md5(prosrc)` read
-  `84b84c82a056703be563206915c34102` on 2026-11-29). The site, the FAQ in the
-  app and `docs/app-store-listing.md` say 2; the live App Store description
-  and build 22's FAQ still say 10, so it is applied when the version that says
-  2 is released (Heitor's choice of 2026-11-29): the release-day order is the
-  runbook's §3, "Two free messages a day".
+  `testflight-1.1-23`; submitted to App Review the same day, approved, and
+  released by Heitor's order on 2026-11-30.
+- **Migration `202611290001` (2 free messages a day) is applied to production
+  (2026-11-30, Heitor's "Lance e ligue").** He decided on 2026-11-29 that the
+  free plan gives each adult 2 messages a day instead of 10, because 10 left
+  little reason to buy Premium. It copies `begin_nina_chat_run` from
+  `202610190001` with that one number changed. Version 1.1 was live first
+  (Apple's lookup read 1.1 and "Sem o Premium, são 2."), and the live body
+  still read `84b84c82a056703be563206915c34102`. It went through the Supabase
+  MCP `apply_migration`, its version row was set to `202611290001` (§12), and
+  the body read back `ee8132dfa6fd1e0220beffc435512d58`, the file's, executable
+  by `authenticated` alone. Build 22's FAQ still says 10 until people update.
 - **Join requests reach Casa live from build 15 (2026-10-15).** No
   migration: the `families` bump already reached production's realtime; the
   app had subscribed twice per cold launch and kept a dead channel, and a
@@ -3040,7 +3040,7 @@ the project, not bugs to fix unprompted.
   `nina_attachments_require_premium` inside `begin_nina_chat_run`, the weekly
   digest is behind `private.family_has_premium` in `get_nina_weekly_candidates`,
   and the chat quota is 50 a day per adult for a covered household versus 10 a
-  day otherwise (2 a day once `202611290001` is applied, §13) (migration `202610050004`, Heitor's call on 2026-10-05; it was
+  day otherwise (2 a day since `202611290001`, applied 2026-11-30) (migration `202610050004`, Heitor's call on 2026-10-05; it was
   30 an hour before), both under the house's 100 a day. Two undeliverable
   benefits were deleted rather than left on the sheet. A denial is routed, not
   just told: `ChatComposerNotice.refusal` turns a quota refusal held in

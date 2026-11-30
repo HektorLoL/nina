@@ -1195,6 +1195,8 @@ keeps `2026-09-29`, because no migration carries the version.
 
 ### Two free messages a day (`202611290001`)
 
+Done 2026-11-30, in this order.
+
 Heitor chose on 2026-11-29 to apply it with version 1.1, so the server never
 gives less than the store page and the app say.
 

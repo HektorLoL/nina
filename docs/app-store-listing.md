@@ -85,7 +85,7 @@ Re-check before pasting:
 
 - The quotas (50 per day with Premium, 2 per day without) are
   `begin_nina_chat_run` in `202611290001_free_chat_limit.sql`, which
-  goes live when the version that says 2 is released; the support FAQ says the
+  has been live since 2026-11-30; the support FAQ says the
   same.
 - The weekly summary needs at least two adults with a live AI consent and a
   week with some movement (`get_nina_weekly_candidates`), which the Premium
