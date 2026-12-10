@@ -33,6 +33,18 @@ export function resolveAppStoreListing(
   };
 }
 
+export const appStoreProviderToken = "129398375";
+
+export type AppStoreCampaign = "site" | "convite";
+
+export function appStoreCampaignURL(
+  listing: AppStoreListing,
+  campaign: AppStoreCampaign,
+): string | undefined {
+  if (!listing.appStoreURL) return undefined;
+  return `${listing.appStoreURL}?pt=${appStoreProviderToken}&ct=${campaign}&mt=8`;
+}
+
 const buildEnvironment = (
   import.meta as ImportMeta & { readonly env?: PublicAppStoreEnvironment }
 ).env ?? {};

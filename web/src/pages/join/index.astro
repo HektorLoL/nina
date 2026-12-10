@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Brand from "../../components/Brand.astro";
 import Glyph from "../../components/Glyph.astro";
 import NinaMark from "../../components/NinaMark.astro";
-import { appStoreListing } from "../../appStore";
+import { appStoreCampaignURL, appStoreListing } from "../../appStore";
 ---
 
 <BaseLayout
@@ -57,7 +57,7 @@ import { appStoreListing } from "../../appStore";
               <p class="invite-install-text">
                 Baixe o app e volte para este convite quando terminar.
               </p>
-              <a class="invite-install-badge" href={appStoreListing.appStoreURL}>
+              <a class="invite-install-badge" href={appStoreCampaignURL(appStoreListing, "convite")}>
                 <img
                   src="/images/app-store-badge.svg"
                   alt="Baixar a Nina na App Store"

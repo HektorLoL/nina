@@ -1,5 +1,8 @@
 import { assertEquals } from "@std/assert";
-import { resolveAppStoreListing } from "../src/appStore.ts";
+import {
+  appStoreCampaignURL,
+  resolveAppStoreListing,
+} from "../src/appStore.ts";
 
 Deno.test("app store listing stays unpublished while the identifier is a placeholder", () => {
   const listing = resolveAppStoreListing({
@@ -54,4 +57,23 @@ Deno.test("the app store identifier is exposed only once the listing is publishe
   assertEquals(placeholder.appStoreID, undefined);
   assertEquals(malformed.appStoreID, undefined);
   assertEquals(published.appStoreID, "6470000000");
+});
+
+Deno.test("a store badge carries its campaign so App Store Connect counts where a download came from", () => {
+  const published = resolveAppStoreListing({
+    PUBLIC_NINA_APP_STORE_ID: "6470000000",
+  });
+
+  assertEquals(
+    appStoreCampaignURL(published, "site"),
+    "https://apps.apple.com/br/app/id6470000000?pt=129398375&ct=site&mt=8",
+  );
+  assertEquals(
+    appStoreCampaignURL(published, "convite"),
+    "https://apps.apple.com/br/app/id6470000000?pt=129398375&ct=convite&mt=8",
+  );
+  assertEquals(
+    appStoreCampaignURL(resolveAppStoreListing({}), "site"),
+    undefined,
+  );
 });
