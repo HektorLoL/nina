@@ -1,6 +1,6 @@
 # Nina — Operating Manual
 
-Last updated: 2026-11-30
+Last updated: 2026-12-09
 
 This is the working context for anyone (human or agent) making changes in this
 repository. It records what Nina is, the rules the code refuses to break, and
@@ -2919,8 +2919,13 @@ the project, not bugs to fix unprompted.
   stay exactly as they are, for adults only; the next step is the voluntary
   análise prévia through the Sistema ClassInd (the App Store is not part of
   IARC; the filing needs a video of every feature open to classification, plus
-  an access link, login and password when full access needs them), not filed
-  yet; and if the Ministry rates Nina lower, the constant goes back down.
+  an access link, login and password when full access needs them), filed by
+  email on 2026-11-11 (protocol 08017.002928/2026-07); and if the Ministry
+  rates Nina lower, the constant goes back down. On 2026-12-09 the
+  Coordenação-Geral wrote that the classification is concluded: "Não
+  recomendado para menores de 14 anos", to be published in the DOU, so the
+  constant stays and nothing in the product changes (the rating document's
+  §9). The Brazil App Store page reads "A14".
   Release no longer waits for it (Heitor's choice B of 2026-11-09, replacing
   choice 4 of 2026-10-19): the análise prévia is filed before launch, as a
   sign of good faith, and Release is pressed once App Review approves,

@@ -1,6 +1,6 @@
 # Nina Production Launch Runbook
 
-Last updated: 2026-11-29
+Last updated: 2026-12-09
 
 This is the release gate for Nina. A successful local build is not sufficient:
 public launch requires the repository preflight, production configuration
@@ -1531,7 +1531,9 @@ answers, the rationale per item and the review note are in
    tends to 14 (D.5.1 and D.5.3, no attenuator for interactive elements), and
    Heitor accepted 14 on 2026-10-18. Next, file the voluntary análise prévia
    (Portaria art. 46) through the Sistema ClassInd, the route ClassInd named
-   (the App Store is not part of IARC); not filed yet. The filing needs a
+   (the App Store is not part of IARC); filed by email on 2026-11-11
+   (protocol 08017.002928/2026-07), and on 2026-12-09 the Ministry concluded
+   14, to be published in the DOU. The filing needed a
    video demonstrating every feature open to classification, plus an access
    link, login and password when full access needs them; Sign in with Apple
    is the only sign-in, so how the analyst reaches the adult features is open.

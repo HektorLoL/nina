@@ -1,9 +1,11 @@
 # Age Rating (Classificação Indicativa) - Nina
 
-Last updated: 2026-11-13
+Last updated: 2026-12-09
 
 Nina's rating is 14, "Não recomendado para menores de 14 anos", since
-2026-10-18. That is the ClassInd coordination's reading of 2026-10-15 (§9):
+2026-10-18, and the Ministry's own since 2026-12-09: the análise prévia
+concluded 14 that day, to be published in the Diário Oficial da União (§9).
+Before that it was the ClassInd coordination's reading of 2026-10-15 (§9):
 Nina presents tendencies D.5.1 (purchases) and D.5.3 (generative AI of broad
 content), and no attenuator applies to interactive elements. Heitor accepted it
 on 2026-10-18 rather than publish "Livre" against it. It is still a
@@ -41,8 +43,9 @@ result (§9; `docs/production-launch-runbook.md` §8).
 
 It was filed by email on 2026-11-11, while the Sistema ClassInd was down,
 with the technical form, the video and the synopsis. On 2026-11-12 the
-Coordenação-Geral answered with protocol 08017.002928/2026-07. The result is
-pending.
+Coordenação-Geral answered with protocol 08017.002928/2026-07. On 2026-12-09
+it wrote that the classification is concluded: 14, the rating Nina already
+publishes, so nothing changes (§9).
 
 Answer the questionnaire only with the all-ages work live end to end:
 migrations, functions, the build, the web pages and the production preflight
@@ -296,8 +299,9 @@ Also:
   UNVERIFIED (§2). Only a reading of A16 or above would move it.
 - **ClassInd:** 14. That is ClassInd's reading of 2026-10-15 (D.5.1 and D.5.3,
   no attenuator for interactive elements), which Heitor accepted on
-  2026-10-18. The análise prévia decides it formally. A lower outcome moves
-  the constant down (§8); a higher one goes back to Heitor.
+  2026-10-18, and the análise prévia's result of 2026-12-09. A later
+  reclassification lower moves the constant down (§8); a higher one goes
+  back to Heitor.
 
 ## 8. Changing the rating
 
@@ -360,6 +364,19 @@ Rights: "does not contain, show, or access third-party content".
 - The rating Apple shows after submission, and any MJSP assignment.
 
 Written so far:
+
+- 2026-12-09: the Coordenação-Geral de Políticas de Classificação Indicativa
+  wrote by email (14:41) that it concluded the classification of "Nina:
+  rotina da casa": "Não recomendado para menores de 14 anos", "no contexto
+  presente". It will be published in the DOU and on the Ministry's site, and
+  the work may be reclassified later. The result equals the constant, so the
+  app, the site, the Terms and App Store Connect stay as they are; the Brazil
+  App Store page reads "A14" that day. Still to record: the DOU date, once it
+  is published. The 10-day window to ask for reconsideration (Portaria art.
+  84) counts from that publication; Heitor accepted 14 on 2026-10-18, so
+  there is nothing to contest. The app still draws no rating mark (build 19,
+  2026-10-19), and the official rating changes none of what that decision
+  of 2026-10-19 (below) weighed.
 
 - 2026-10-14: the written question to ClassInd is drafted (three questions:
   purchases under D.5.1, a self-declared adult age under E.1.10, and whether
